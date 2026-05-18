@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@plugin "@tailwindcss/container-queries";
+@plugin "@tailwindcss/typography";
+
+:root {
+  --page-background: #f9fafb;
+  --page-foreground: #111827;
+  --page-border: #d1d5db;
+  --page-accent: #f97316;
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+  html {
+    color-scheme: light;
+    background-color: var(--page-background);
+  }
+
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(
+        circle at top left,
+        rgba(249, 115, 22, 0.12),
+        transparent 32%
+      ),
+      linear-gradient(
+        180deg,
+        #ffffff 0%,
+        var(--page-background) 42%,
+        #ffffff 100%
+      );
+    color: var(--page-foreground);
+  }
+}
+
+@supports (font: -apple-system-body) and (-webkit-appearance: none) {
+  img[loading="lazy"] {
+    clip-path: inset(0.6px);
+  }
+}
+
+a,
+input,
+button {
+  @apply focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-50;
+}
+
+@layer utilities {
+  .bg-blue-600 {
+    background-color: var(--page-accent);
+  }
+
+  .border-blue-600 {
+    border-color: var(--page-accent);
+  }
+
+  .text-blue-600 {
+    color: var(--page-accent);
+  }
+
+  .ring-blue-600 {
+    --tw-ring-color: var(--page-accent);
+  }
+
+  .hover\:border-blue-600:hover {
+    border-color: var(--page-accent);
+  }
+
+  .hover\:ring-blue-600:hover {
+    --tw-ring-color: var(--page-accent);
+  }
+}
